@@ -53,7 +53,11 @@ function signin(){document.getElementById('signinModal').style.display='grid'}
 function claimSignin(){const d=day();if(!d.signin){d.signin=true;S.points+=2;log('簽到','每日簽到',2)}document.getElementById('signinModal').style.display='none';save()}
 const shopItems=[{name:'開手機30分鐘',cost:8},{name:'週末飲料一杯',cost:15},{name:'免一次家事',cost:20},{name:'指定宵夜',cost:25}];
 function buy(i){const it=shopItems[i];if(S.points<it.cost){alert('點數不夠喔');return}S.points-=it.cost;S.bag.push(it.name);log('商店','兌換：'+it.name,-it.cost);save()}
-function draw(){if(S.points<10){alert('需要10點');return}S.points-=10;const prizes=['飲料券','免家事券','賴床30分鐘','銘謝惠顧，再接再厲'];const p=prizes[Math.floor(Math.random()*prizes.length)];S.bag.push(p);log('抽獎','抽獎獲得：'+p,-10);document.getElementById('drawResult').textContent='抽到：'+p;save()}
+function draw(){if(S.points<10){alert('需要10點');return}S.points-=10;let p;const streak=S.streak||0;
+if(streak>=90&&!S.grandWon){p='最大獎：1000元零用錢';S.grandWon=true}
+else if(streak>=7){const prizes=['10元零用錢','儲值悠遊卡50元','飲料券','免家事券','賴床30分鐘','安慰獎：水果軟糖一顆','銘謝惠顧，再接再厲'];p=prizes[Math.floor(Math.random()*prizes.length)]}
+else{const prizes=['銘謝惠顧，再接再厲','安慰獎：水果軟糖一顆'];p=prizes[Math.floor(Math.random()*prizes.length)]}
+S.bag.push(p);log('抽獎','抽獎獲得：'+p+'（連續完成'+streak+'天）',-10);document.getElementById('drawResult').textContent='抽到：'+p+(streak<7?'（連續完成一週才有機會中小獎，連續3個月抽中最大獎1000元零用錢）':'');save()}
 function render(){const d=day();document.getElementById('points').textContent=S.points;document.getElementById('streak').textContent=S.streak;
 document.getElementById('date').textContent=today.toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'long'});
 const lv=Math.floor(S.xp/120)+1;document.getElementById('xptext').textContent='Lv.'+lv+' '+(S.xp%120)+'/120 XP';document.getElementById('xpbar').style.width=((S.xp%120)/120*100)+'%';
