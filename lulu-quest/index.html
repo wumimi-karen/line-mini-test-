@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>祤妡每日闖關</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Noto Sans TC",sans-serif;background:linear-gradient(#f3eaff,#fff);color:#2d1b4e;padding-bottom:84px}
+.top{position:sticky;top:0;background:#3b1d7a;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center;z-index:5}
+.avatar{width:52px;height:52px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:30px}
+.vip{background:orange;color:#fff;border-radius:8px;padding:2px 8px;font-weight:900;font-size:12px}
+.bar{height:10px;background:#ffffff33;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff7ad9,#ffd166)}
+.pill{background:#fff;color:#3b1d7a;border-radius:99px;padding:8px 12px;font-weight:900}
+main{padding:14px;max-width:560px;margin:auto}.card{background:#fff;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #7b5cff22}
+.task{display:flex;gap:12px;align-items:center}.circle{width:58px;height:58px;border-radius:50%;background:#ede7ff;display:grid;place-items:center;font-size:26px;flex:none}
+button{border:0;border-radius:16px;padding:13px 16px;font-weight:900;font-size:16px;cursor:pointer}.claim{background:linear-gradient(90deg,#ff9f1a,#ff6b35);color:#fff;position:relative}
+.claim:disabled{background:#ccc;color:#666}.done{background:#e7e2f5;color:#777}.photo{background:#efe9ff;color:#5b2ee5}
+.dot{position:absolute;top:-7px;right:-7px;background:red;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:8px;box-shadow:0 -4px 20px #0002}
+nav button{background:none;position:relative;color:#5b2ee5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lock{position:fixed;inset:0;background:linear-gradient(#3b1d7a,#7b2ff7);color:#fff;display:grid;place-items:center;z-index:99;text-align:center;padding:20px}
+.lock input{font-size:28px;text-align:center;border-radius:16px;border:0;padding:14px;width:220px;letter-spacing:8px}
+.modal{position:fixed;inset:0;background:#0008;display:none;place-items:center;z-index:50}.modal .card{width:min(92vw,420px);text-align:center}
+.log{border-bottom:1px solid #eee;padding:10px 0}.hint{color:#7a6aa0;font-size:14px}</style></head><body>
+<div class="lock" id="lock"><div><div style="font-size:64px">🐱</div><h1>祤妡每日闖關</h1><p>密碼：媽媽的生日</p>
+<input id="pw" inputmode="numeric" maxlength="4" placeholder="****"><br><br><button onclick="unlock()">進入遊戲</button><p id="err"></p></div></div>
+<header class="top"><div class="avatar">🐱</div><div style="flex:1"><b>祤妡</b> <span class="vip">VIP1</span><div id="date"></div><div class="bar"><i id="xpbar" style="width:10%"></i></div><small id="xptext"></small></div>
+<div class="pill">⭐ <span id="points">0</span></div><button onclick="signin()">簽到</button></header>
+<main>
+<section id="page-tasks"><div class="card"><b>🔥 連續全破 <span id="streak">0</span> 天</b><p class="hint">完成任務領點數，商店換獎勵。先破2關可申請開手機30分鐘（媽媽決定）。</p></div><div id="tasks"></div></section>
+<section id="page-shop" hidden><h2>兌換商店</h2><div class="grid" id="shop"></div><h2>背包</h2><div id="bag" class="card">還沒有兌換獎勵</div></section>
+<section id="page-draw" hidden><div class="card" style="text-align:center"><div style="font-size:70px">🎁</div><h2>抽獎轉蛋</h2><p>10點抽一次</p><button class="claim" onclick="draw()">抽獎</button><p id="drawResult"></p></div></section>
+<section id="page-log" hidden><h2>遊戲紀錄</h2><div class="card" id="logs"></div></section>
+</main>
+<nav><button onclick="show('tasks')">🚩<br>每日任務<span class="dot" id="dotTasks"></span></button><button onclick="show('shop')">🛍️<br>兌換商店</button><button onclick="show('draw')">🎁<br>抽獎轉蛋</button><button onclick="show('log')">📋<br>遊戲紀錄</button></nav>
+<div class="modal" id="signinModal"><div class="card"><h2>每日簽到</h2><p>今天簽到 +2 點</p><button class="claim" onclick="claimSignin()">領取</button></div></div>
+<script>
+const SCRIPT_URL=''; // 之後接Google試算表
+const today=new Date(); const key=today.toISOString().slice(0,10);
+let S=JSON.parse(localStorage.getItem('luluQuest')||'{"points":0,"xp":0,"streak":0,"logs":[],"bag":[],"days":{}}');
+const chores=['洗衣晾衣','收衣服','倒垃圾','洗衣晾衣','收衣服＋倒垃圾','無額外家事','倒垃圾'];
+const tasks=[{id:'shower',icon:'💧',name:'洗澡',desc:'回家先洗澡，香香的',photo:false,hint:'不用拍照，點圈圈就好'},
+{id:'lunch',icon:'🍱',name:'洗餐盒',desc:'餐盒洗乾淨晾好',photo:true,hint:'拍餐盒洗好晾好的照片'},
+{id:'homework',icon:'✏️',name:'寫作業',desc:'作業寫完放媽媽桌上',photo:true,hint:'拍作業攤開完成頁'},
+{id:'contact',icon:'📒',name:'聯絡簿',desc:'聯絡簿寫好放媽媽桌上',photo:true,hint:'拍聯絡簿攤開完成頁'},
+{id:'floor',icon:'🧹',name:'掃地板',desc:'含貓飼料區',photo:true,hint:'拍地板乾淨含貓飼料區'},
+{id:'chore',icon:'🏠',name:'今日家事',desc:chores[today.getDay()],photo:chores[today.getDay()]!=='無額外家事',hint:'拍家事完成成果'}].filter(t=>t.desc!=='無額外家事'||t.id!=='chore');
+function day(){S.days[key]=S.days[key]||{done:{},claimed:{},photos:{},signin:false,bonus:false};return S.days[key]}
+function save(){localStorage.setItem('luluQuest',JSON.stringify(S));render()}
+function log(type,text,pts){S.logs.unshift({time:new Date().toLocaleString('zh-TW'),type,text,pts});if(SCRIPT_URL)fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({type,text,pts})}).catch(()=>{})}
+function unlock(){if(document.getElementById('pw').value==='0105'){document.getElementById('lock').style.display='none'}else document.getElementById('err').textContent='密碼不對喔，再想想媽媽的生日'}
+function show(p){['tasks','shop','draw','log'].forEach(x=>document.getElementById('page-'+x).hidden=x!==p);render()}
+function complete(id){const t=tasks.find(x=>x.id===id),d=day();if(t.photo&&!d.photos[id]){alert('請先上傳證明照片，拍照存證，點數才能入帳喔');return}d.done[id]=true;log('完成','完成任務：'+t.name,0);save()}
+function upload(id,input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{day().photos[id]=r.result;complete(id)};r.readAsDataURL(f)}
+function claim(id){const t=tasks.find(x=>x.id===id),d=day();if(t.photo&&!d.photos[id]){alert('請先上傳照片');return}if(!d.done[id]||d.claimed[id])return;d.claimed[id]=true;S.points+=1;S.xp+=20;log('領獎','領取任務獎勵：'+t.name,1);
+if(tasks.every(x=>d.claimed[x.id])&&!d.bonus){d.bonus=true;S.points+=2;S.streak+=1;log('領獎','全部完成bonus',2)}save();alert('領取成功 +1點！媽媽留言：妳做到了，好棒💜')}
+let timer=null;function showerTimer(){let s=900;clearInterval(timer);timer=setInterval(()=>{s--;document.getElementById('timer').textContent='洗澡計時 '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(timer);complete('shower')}},1000)}
+function signin(){document.getElementById('signinModal').style.display='grid'}
+function claimSignin(){const d=day();if(!d.signin){d.signin=true;S.points+=2;log('簽到','每日簽到',2)}document.getElementById('signinModal').style.display='none';save()}
+const shopItems=[{name:'開手機30分鐘',cost:8},{name:'週末飲料一杯',cost:15},{name:'免一次家事',cost:20},{name:'指定宵夜',cost:25}];
+function buy(i){const it=shopItems[i];if(S.points<it.cost){alert('點數不夠喔');return}S.points-=it.cost;S.bag.push(it.name);log('商店','兌換：'+it.name,-it.cost);save()}
+function draw(){if(S.points<10){alert('需要10點');return}S.points-=10;const prizes=['飲料券','免家事券','賴床30分鐘','銘謝惠顧，再接再厲'];const p=prizes[Math.floor(Math.random()*prizes.length)];S.bag.push(p);log('抽獎','抽獎獲得：'+p,-10);document.getElementById('drawResult').textContent='抽到：'+p;save()}
+function render(){const d=day();document.getElementById('points').textContent=S.points;document.getElementById('streak').textContent=S.streak;
+document.getElementById('date').textContent=today.toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'long'});
+const lv=Math.floor(S.xp/120)+1;document.getElementById('xptext').textContent='Lv.'+lv+' '+(S.xp%120)+'/120 XP';document.getElementById('xpbar').style.width=((S.xp%120)/120*100)+'%';
+document.getElementById('tasks').innerHTML=tasks.map((t,i)=>{const canClaim=d.done[t.id]&&(!t.photo||d.photos[t.id]);
+return `<div class="card task"><div class="circle" onclick="complete('${t.id}')">${d.done[t.id]?'✅':t.icon}</div><div style="flex:1"><b>${i+1}. ${t.name}</b><div>${t.desc}</div><div class="hint">${t.hint}・⭐+1點</div>
+${t.photo?`<label class="photo" style="display:inline-block;padding:10px 14px;border-radius:14px;font-weight:900">📷 ${d.photos[t.id]?'已上傳照片':'證明照片'}<input type="file" accept="image/*" hidden onchange="upload('${t.id}',this)"></label>`:''}
+${t.id==='shower'?`<button class="photo" onclick="showerTimer()">⏱ 15分鐘計時挑戰</button> <span id="timer"></span>`:''}</div>
+<button class="${d.claimed[t.id]?'done':'claim'}" ${!canClaim||d.claimed[t.id]?'disabled':''} onclick="claim('${t.id}')">${d.claimed[t.id]?'已領取':(t.photo&&!d.photos[t.id]?'請先上傳照片':'領取 +1點')}${canClaim&&!d.claimed[t.id]?'<span class="dot">1</span>':''}</button></div>`}).join('');
+const left=tasks.filter(t=>!d.claimed[t.id]).length;document.getElementById('dotTasks').textContent=left;document.getElementById('dotTasks').style.display=left?'grid':'none';
+document.getElementById('shop').innerHTML=shopItems.map((it,i)=>`<div class="card"><b>${it.name}</b><p>⭐ ${it.cost} 點</p><button class="claim" onclick="buy(${i})">兌換</button></div>`).join('');
+document.getElementById('bag').innerHTML=S.bag.length?S.bag.map(x=>'🎒 '+x).join('<br>'):'還沒有兌換獎勵';
+document.getElementById('logs').innerHTML=S.logs.length?S.logs.map(l=>`<div class="log"><b>[${l.type}]</b> ${l.text} <b>${l.pts>0?'+':''}${l.pts}點</b><br><small>${l.time}</small></div>`).join(''):'還沒有紀錄';}
+render();
+</script></body></html>
