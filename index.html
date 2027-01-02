@@ -163,7 +163,7 @@ function renderLogs(){document.getElementById('filters').innerHTML=filterNames.m
 const dsel=document.getElementById('logDate').value;
 const list=S.logs.filter(l=>(logFilter==='全部'||l.type===logFilter)&&(!dsel||l.date===dsel));
 document.getElementById('logs').innerHTML=list.length?list.map(l=>'<div class="log"><span class="tag">'+l.type+'</span><div class="logMain"><b>'+l.text+'</b><small>'+l.time+'</small></div>'+(l.pts?'<span class="pts">⭐ '+(l.pts>0?'+':'')+l.pts+'</span>':'')+'</div>').join(''):'<p class="hint">還沒有紀錄</p>'}
-function render(){const d=day();
+function render(){const d=day();if(tasks.length&&tasks.every(t=>d.claimed[t.id])&&!d.bonus){d.bonus=true;S.points+=2;S.streak+=1;S.totalFull+=1;log('領獎','全部完成bonus',2);localStorage.setItem('luluQuest',JSON.stringify(S))}
 document.documentElement.style.setProperty('--acc',S.theme);
 document.querySelectorAll('.theme').forEach(b=>b.classList.toggle('on',b.dataset.c===S.theme));
 document.getElementById('points').textContent=S.points;
