@@ -132,7 +132,7 @@ const tasks=[{id:'shower',icon:'💧',name:'洗澡',desc:'回家先洗澡，香�
 {id:'homework',icon:'✏️',name:'寫作業',desc:'作業寫完放媽媽桌上',photo:true,hint:'拍作業攤開完成頁'},
 {id:'contact',icon:'📒',name:'聯絡簿',desc:'聯絡簿寫好放媽媽桌上',photo:true,hint:'拍聯絡簿攤開完成頁'},
 {id:'floor',icon:'🧹',name:'掃地板',desc:'含貓飼料區',photo:true,hint:'拍地板乾淨含貓飼料區'},
-{id:'chore',icon:'🏠',name:'今日家事',desc:chores[today.getDay()],photo:chores[today.getDay()]!=='無額外家事',hint:'拍家事完成成果'}].filter(t=>!(t.id==='chore'&&t.desc==='無額外家事'));
+{id:'chore',icon:'🏠',name:'今日家事',desc:chores[today.getDay()],photo:chores[today.getDay()]!=='無額外家事',hint:'拍家事完成成果'}].filter(t=>!(t.id==='chore'&&t.desc==='無額外家事')).filter(t=>!((today.getDay()===0||today.getDay()===6)&&(t.id==='homework'||t.id==='contact')));
 function day(){S.days[key]=S.days[key]||{done:{},claimed:{},photos:{},signin:false,bonus:false};return S.days[key]}
 function save(){localStorage.setItem('luluQuest',JSON.stringify(S));render()}
 function syncLog(type,item,points,message){try{fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({identity:'祤妡',type:type,item:item,points:points,streak:S.streak||0,message:message||'',note:''})})}catch(e){}}
