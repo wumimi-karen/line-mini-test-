@@ -1,74 +1,197 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>祤妡每日闖關</title>
-<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Noto Sans TC",sans-serif;background:linear-gradient(#f3eaff,#fff);color:#2d1b4e;padding-bottom:84px}
-.top{position:sticky;top:0;background:#3b1d7a;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center;z-index:5}
-.avatar{width:52px;height:52px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:30px}
-.vip{background:orange;color:#fff;border-radius:8px;padding:2px 8px;font-weight:900;font-size:12px}
-.bar{height:10px;background:#ffffff33;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff7ad9,#ffd166)}
-.pill{background:#fff;color:#3b1d7a;border-radius:99px;padding:8px 12px;font-weight:900}
-main{padding:14px;max-width:560px;margin:auto}.card{background:#fff;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #7b5cff22}
-.task{display:flex;gap:12px;align-items:center}.circle{width:58px;height:58px;border-radius:50%;background:#ede7ff;display:grid;place-items:center;font-size:26px;flex:none}
-button{border:0;border-radius:16px;padding:13px 16px;font-weight:900;font-size:16px;cursor:pointer}.claim{background:linear-gradient(90deg,#ff9f1a,#ff6b35);color:#fff;position:relative}
-.claim:disabled{background:#ccc;color:#666}.done{background:#e7e2f5;color:#777}.photo{background:#efe9ff;color:#5b2ee5}
-.dot{position:absolute;top:-7px;right:-7px;background:red;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:8px;box-shadow:0 -4px 20px #0002}
-nav button{background:none;position:relative;color:#5b2ee5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Noto Sans TC",sans-serif;background:linear-gradient(#efe8ff,#f7f3ff 40%,#fff);color:#2d1b4e;padding-bottom:92px}
+:root{--acc:#7b2ff7;--acc2:#b14bf4}
+main{max-width:560px;margin:auto;padding:14px}
+.top{display:flex;gap:12px;align-items:flex-start}
+.avatar{width:76px;height:76px;border-radius:22px;background:#fff;border:3px solid var(--acc);display:grid;place-items:center;font-size:44px;position:relative;flex:none}
+.lv{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:900;white-space:nowrap}
+.name{font-size:26px;font-weight:900}.vip{background:linear-gradient(90deg,#ff9f1a,#ff6b35);color:#fff;border-radius:8px;padding:3px 10px;font-weight:900;font-size:14px;vertical-align:middle}
+.sub{color:#7a6aa0;font-weight:700;margin:4px 0 8px}
+.bar{height:12px;background:#e3d8ff;border-radius:99px;overflow:hidden;width:170px;display:inline-block;vertical-align:middle}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#ff7ad9)}
+.xp{color:#7a6aa0;font-weight:900;margin-left:8px}
+.pill{background:#fff;border-radius:99px;padding:8px 8px 8px 16px;font-weight:900;font-size:20px;box-shadow:0 4px 14px #7b5cff22;display:flex;align-items:center;gap:10px}
+.plus{background:var(--acc);color:#fff;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:26px;border:0;cursor:pointer}
+.signinBtn{background:#fff;border:0;border-radius:20px;padding:10px 16px;font-weight:900;color:var(--acc);font-size:16px;box-shadow:0 4px 14px #7b5cff22;cursor:pointer}
+.streakPill{background:#fff;border-radius:99px;padding:10px 16px;font-weight:900;box-shadow:0 4px 14px #7b5cff22;margin-top:10px;display:inline-block}
+.themeRow{display:flex;align-items:center;gap:14px;margin:22px 2px 6px;font-weight:900;color:#5b4a86}
+.theme{width:56px;height:56px;border-radius:50%;border:4px solid transparent;cursor:pointer;flex:none}
+.theme.on{border-color:#2d1b4e;box-shadow:0 0 0 3px #fff inset}
+.themeHint{color:#7a6aa0;font-weight:700;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:#fff;border-radius:24px;padding:16px 4px;text-align:center;box-shadow:0 8px 24px #7b5cff18}
+.stat .ic{font-size:26px}.stat b{display:block;font-size:24px;margin:6px 0 2px}.stat span{color:#7a6aa0;font-weight:800;font-size:14px}
+.card{background:#fff;border-radius:26px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #7b5cff18}
+.task{display:flex;gap:14px;align-items:center;border:3px solid transparent}
+.task.ready{border-color:#ffb020}
+.circle{width:92px;height:92px;border-radius:50%;background:#ede7ff;display:grid;place-items:center;font-size:40px;flex:none;cursor:pointer;position:relative;color:#b9a8e8}
+.circle.done{background:linear-gradient(135deg,var(--acc),#ff4fa3);color:#fff}
+.num{position:absolute;top:-4px;left:-4px;background:#fff;border:2px solid #e3d8ff;color:#5b4a86;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900}
+.tname{font-size:26px;font-weight:900;color:var(--acc)}.tdesc{color:#5b4a86;font-size:17px;margin:4px 0 10px}
+.chip{display:inline-block;background:#fff3d6;color:#b26a00;border-radius:99px;padding:6px 14px;font-weight:900;margin-right:8px}
+.photo{display:inline-block;background:#f1ebff;color:var(--acc);border-radius:99px;padding:8px 16px;font-weight:900;cursor:pointer}
+.shield{display:inline-block;background:#f1ebff;color:var(--acc);border-radius:99px;padding:8px 16px;font-weight:900}
+button{border:0;border-radius:20px;padding:14px 18px;font-weight:900;font-size:18px;cursor:pointer}
+.claim{background:linear-gradient(180deg,#ffb020,#ff7a1a);color:#fff;position:relative;min-width:104px;line-height:1.35}
+.claim:disabled{background:#efeaf8;color:#8d7bb5;cursor:not-allowed}
+.doneBtn{background:#efeaf8;color:#8d7bb5;min-width:104px}
+.dot{position:absolute;top:-9px;right:-9px;background:#ff2d55;color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:14px;font-weight:900}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 6px 14px;box-shadow:0 -4px 20px #7b5cff22;z-index:20}
+nav button{background:none;color:#8d7bb5;position:relative;font-size:16px;padding:6px 2px}
+nav button.on{color:var(--acc)}nav .nic{display:block;font-size:28px;margin-bottom:2px}
+nav .dot{top:-2px;right:calc(50% - 30px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shopItem{text-align:center}.shopItem .sic{font-size:44px}.shopItem b{font-size:19px;display:block;margin:8px 0}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.filters button{background:#f1ebff;color:#8d7bb5;border-radius:99px;padding:10px 20px;font-size:17px}
+.filters button.on{background:var(--acc);color:#fff}
+.dateRow{display:flex;align-items:center;gap:12px;font-weight:900;font-size:18px;color:#5b4a86;margin:8px 0 4px}
+.dateRow input{flex:1;border:0;background:#f4f0ff;border-radius:99px;padding:14px 18px;font-size:16px;color:#2d1b4e}
+.log{display:flex;align-items:center;gap:14px;border-bottom:1px solid #f0eaff;padding:16px 2px}
+.tag{background:#f1ebff;color:var(--acc);border-radius:99px;padding:7px 16px;font-weight:900;flex:none}
+.logMain{flex:1}.logMain b{font-size:19px}.logMain small{color:#8d7bb5;display:block;margin-top:3px;font-size:15px}
+.pts{background:#fff3d6;color:#b26a00;border-radius:99px;padding:8px 16px;font-weight:900;flex:none}
+h2{font-size:26px;margin:18px 2px 6px}
 .lock{position:fixed;inset:0;background:linear-gradient(#3b1d7a,#7b2ff7);color:#fff;display:grid;place-items:center;z-index:99;text-align:center;padding:20px}
 .lock input{font-size:28px;text-align:center;border-radius:16px;border:0;padding:14px;width:220px;letter-spacing:8px}
-.modal{position:fixed;inset:0;background:#0008;display:none;place-items:center;z-index:50}.modal .card{width:min(92vw,420px);text-align:center}
-.log{border-bottom:1px solid #eee;padding:10px 0}.hint{color:#7a6aa0;font-size:14px}</style></head><body>
+.modal{position:fixed;inset:0;background:#0008;display:none;place-items:center;z-index:50;padding:16px}
+.modal .card{width:min(94vw,430px);text-align:center;margin:0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:14px 0}
+.week div{background:#f4f0ff;border-radius:16px;padding:12px 2px;font-weight:900;color:#8d7bb5}
+.week div.today{background:var(--acc);color:#fff}
+.hint{color:#7a6aa0}
+</style></head><body>
 <div class="lock" id="lock"><div><div style="font-size:64px">🐱</div><h1>祤妡每日闖關</h1><p>密碼：媽媽的生日</p>
-<input id="pw" inputmode="numeric" maxlength="4" placeholder="****"><br><br><button onclick="unlock()">進入遊戲</button><p id="err"></p></div></div>
-<header class="top"><div class="avatar">🐱</div><div style="flex:1"><b>祤妡</b> <span class="vip">VIP1</span><div id="date"></div><div class="bar"><i id="xpbar" style="width:10%"></i></div><small id="xptext"></small></div>
-<div class="pill">⭐ <span id="points">0</span></div><button onclick="signin()">簽到</button></header>
+<input id="pw" inputmode="numeric" maxlength="4" placeholder="****"><br><br><button class="claim" onclick="unlock()">進入遊戲</button><p id="err"></p></div></div>
 <main>
-<section id="page-tasks"><div class="card"><b>🔥 連續全破 <span id="streak">0</span> 天</b><p class="hint">完成任務領點數，商店換獎勵。先破2關可申請開手機30分鐘（媽媽決定）。</p></div><div id="tasks"></div></section>
-<section id="page-shop" hidden><h2>兌換商店</h2><div class="grid" id="shop"></div><h2>背包</h2><div id="bag" class="card">還沒有兌換獎勵</div></section>
-<section id="page-draw" hidden><div class="card" style="text-align:center"><div style="font-size:70px">🎁</div><h2>抽獎轉蛋</h2><p>10點抽一次</p><button class="claim" onclick="draw()">抽獎</button><p id="drawResult"></p></div></section>
-<section id="page-log" hidden><h2>遊戲紀錄</h2><div class="card" id="logs"></div></section>
+<div class="top">
+  <div class="avatar">🐱<span class="lv" id="lvBadge">Lv.1</span></div>
+  <div style="flex:1;min-width:0">
+    <div><span class="name">祤妡</span> <span class="vip">👑 VIP1</span></div>
+    <div class="sub">新手冒險者・<span id="date"></span></div>
+    <div><span class="bar"><i id="xpbar"></i></span><span class="xp" id="xptext"></span></div>
+  </div>
+  <div>
+    <div class="pill">⭐ <span id="points">0</span><button class="plus" onclick="show('draw')">+</button></div>
+    <div class="streakPill">🔥 <span id="streakTop">0</span> 連續全破</div>
+  </div>
+  <button class="signinBtn" onclick="signin()">📅<br>簽到</button>
+</div>
+
+<div class="themeRow"><span>🎨<br>主題色</span>
+  <button class="theme" data-c="#7b2ff7" style="background:#7b2ff7" onclick="setTheme('#7b2ff7',this)"></button>
+  <button class="theme" data-c="#ff4fa3" style="background:#ff6fb5" onclick="setTheme('#ff4fa3',this)"></button>
+  <button class="theme" data-c="#00a86b" style="background:#00c389" onclick="setTheme('#00a86b',this)"></button>
+  <button class="theme" data-c="#0099dd" style="background:#29b6f6" onclick="setTheme('#0099dd',this)"></button>
+  <span class="themeHint">🪙 完成任務領點數，商店換獎勵</span>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="ic">🔥</div><b id="stStreak">0 天</b><span>連續全破</span></div>
+  <div class="stat"><div class="ic">🏆</div><b id="stTotal">0 天</b><span>累計全破</span></div>
+  <div class="stat"><div class="ic">🚩</div><b id="stDone">0 關</b><span>完成任務</span></div>
+  <div class="stat"><div class="ic">📅</div><b id="stSign">0 天</b><span>連續簽到</span></div>
+</div>
+
+<section id="page-tasks"><div id="tasks"></div>
+<div class="card"><b>💜 媽媽留言</b><p class="hint" id="momMsg">先破2關可申請開手機30分鐘（媽媽決定）。拍照存證，點數才能入帳喔！</p>
+<textarea id="msgToMom" rows="2" style="width:100%;border:2px solid #e3d8ff;border-radius:16px;padding:12px;font-size:16px" placeholder="留言給媽媽…"></textarea>
+<button class="claim" style="margin-top:10px" onclick="sendMsg()">送出留言</button></div></section>
+
+<section id="page-shop" hidden><h2>🛍️ 兌換商店</h2><div class="grid" id="shop"></div>
+<h2>🎒 背包</h2><div class="card" id="bag">還沒有兌換獎勵</div></section>
+
+<section id="page-draw" hidden><div class="card" style="text-align:center"><div style="font-size:76px">🎁</div><h2>抽獎轉蛋</h2>
+<p>10點抽一次<br>連續完成一週才有機會中小獎<br>連續完成3個月抽中最大獎1000元零用錢</p>
+<button class="claim" onclick="draw()">抽獎</button><p id="drawResult" style="font-weight:900;font-size:19px"></p></div></section>
+
+<section id="page-log" hidden><div class="card"><h2 style="margin-top:0">📋 遊戲紀錄</h2>
+<div class="filters" id="filters"></div>
+<div class="dateRow">📅 查某一天 <input type="date" id="logDate" onchange="renderLogs()"></div>
+<div id="logs"></div></div></section>
 </main>
-<nav><button onclick="show('tasks')">🚩<br>每日任務<span class="dot" id="dotTasks"></span></button><button onclick="show('shop')">🛍️<br>兌換商店</button><button onclick="show('draw')">🎁<br>抽獎轉蛋</button><button onclick="show('log')">📋<br>遊戲紀錄</button></nav>
-<div class="modal" id="signinModal"><div class="card"><h2>每日簽到</h2><p>今天簽到 +2 點</p><button class="claim" onclick="claimSignin()">領取</button></div></div>
+
+<nav>
+<button id="nav-tasks" class="on" onclick="show('tasks')"><span class="nic">🚩</span>每日任務<span class="dot" id="dotTasks"></span></button>
+<button id="nav-shop" onclick="show('shop')"><span class="nic">🛍️</span>兌換商店<span class="dot" id="dotShop"></span></button>
+<button id="nav-draw" onclick="show('draw')"><span class="nic">🎁</span>抽獎轉蛋<span class="dot" id="dotDraw"></span></button>
+<button id="nav-log" onclick="show('log')"><span class="nic">📋</span>遊戲紀錄</button>
+</nav>
+
+<div class="modal" id="signinModal"><div class="card"><h2>📅 每日簽到</h2><div class="week" id="week"></div>
+<p>今天簽到 +2 點</p><button class="claim" onclick="claimSignin()">領取</button></div></div>
+
 <script>
-const SCRIPT_URL=''; // 之後接Google試算表
-const today=new Date(); const key=today.toISOString().slice(0,10);
-let S=JSON.parse(localStorage.getItem('luluQuest')||'{"points":0,"xp":0,"streak":0,"logs":[],"bag":[],"days":{}}');
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbyUJSjN9g2NjnH8kaIVF_E7gHy_ji-GKczow8UsobSpAWDrgXE5xXiTErHMj-bs63s/exec';
+const today=new Date(); const key=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+let S=JSON.parse(localStorage.getItem('luluQuest')||'{"points":0,"xp":0,"streak":0,"totalFull":0,"signStreak":0,"logs":[],"bag":[],"days":{},"theme":"#7b2ff7"}');
+S.totalFull=S.totalFull||0; S.signStreak=S.signStreak||0; S.theme=S.theme||'#7b2ff7';
 const chores=['洗衣晾衣','收衣服','倒垃圾','洗衣晾衣','收衣服＋倒垃圾','無額外家事','倒垃圾'];
-const tasks=[{id:'shower',icon:'💧',name:'洗澡',desc:'回家先洗澡，香香的',photo:false,hint:'不用拍照，點圈圈就好'},
+const tasks=[{id:'shower',icon:'💧',name:'洗澡',desc:'回家先洗澡，香香的',photo:false},
 {id:'lunch',icon:'🍱',name:'洗餐盒',desc:'餐盒洗乾淨晾好',photo:true,hint:'拍餐盒洗好晾好的照片'},
 {id:'homework',icon:'✏️',name:'寫作業',desc:'作業寫完放媽媽桌上',photo:true,hint:'拍作業攤開完成頁'},
 {id:'contact',icon:'📒',name:'聯絡簿',desc:'聯絡簿寫好放媽媽桌上',photo:true,hint:'拍聯絡簿攤開完成頁'},
 {id:'floor',icon:'🧹',name:'掃地板',desc:'含貓飼料區',photo:true,hint:'拍地板乾淨含貓飼料區'},
-{id:'chore',icon:'🏠',name:'今日家事',desc:chores[today.getDay()],photo:chores[today.getDay()]!=='無額外家事',hint:'拍家事完成成果'}].filter(t=>t.desc!=='無額外家事'||t.id!=='chore');
+{id:'chore',icon:'🏠',name:'今日家事',desc:chores[today.getDay()],photo:chores[today.getDay()]!=='無額外家事',hint:'拍家事完成成果'}].filter(t=>!(t.id==='chore'&&t.desc==='無額外家事'));
 function day(){S.days[key]=S.days[key]||{done:{},claimed:{},photos:{},signin:false,bonus:false};return S.days[key]}
 function save(){localStorage.setItem('luluQuest',JSON.stringify(S));render()}
-function log(type,text,pts){S.logs.unshift({time:new Date().toLocaleString('zh-TW'),type,text,pts});if(SCRIPT_URL)fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({type,text,pts})}).catch(()=>{})}
+function syncLog(type,item,points,message){try{fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({identity:'祤妡',type:type,item:item,points:points,streak:S.streak||0,message:message||'',note:''})})}catch(e){}}
+function log(type,text,pts){S.logs.unshift({time:new Date().toLocaleString('zh-TW'),date:key,type:type,text:text,pts:pts});syncLog(type,text,pts)}
 function unlock(){if(document.getElementById('pw').value==='0105'){document.getElementById('lock').style.display='none'}else document.getElementById('err').textContent='密碼不對喔，再想想媽媽的生日'}
-function show(p){['tasks','shop','draw','log'].forEach(x=>document.getElementById('page-'+x).hidden=x!==p);render()}
-function complete(id){const t=tasks.find(x=>x.id===id),d=day();if(t.photo&&!d.photos[id]){alert('請先上傳證明照片，拍照存證，點數才能入帳喔');return}d.done[id]=true;log('完成','完成任務：'+t.name,0);save()}
+function show(p){['tasks','shop','draw','log'].forEach(x=>{document.getElementById('page-'+x).hidden=x!==p;document.getElementById('nav-'+x).classList.toggle('on',x===p)});render()}
+function setTheme(c,el){S.theme=c;document.documentElement.style.setProperty('--acc',c);document.querySelectorAll('.theme').forEach(b=>b.classList.toggle('on',b.dataset.c===c));save()}
+function complete(id){const t=tasks.find(x=>x.id===id),d=day();if(t.photo&&!d.photos[id]){alert('請先上傳證明照片，拍照存證，點數才能入帳喔');return}if(d.done[id])return;d.done[id]=true;log('完成','完成任務：'+t.name,0);save()}
 function upload(id,input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{day().photos[id]=r.result;complete(id)};r.readAsDataURL(f)}
-function claim(id){const t=tasks.find(x=>x.id===id),d=day();if(t.photo&&!d.photos[id]){alert('請先上傳照片');return}if(!d.done[id]||d.claimed[id])return;d.claimed[id]=true;S.points+=1;S.xp+=20;log('領獎','領取任務獎勵：'+t.name,1);
-if(tasks.every(x=>d.claimed[x.id])&&!d.bonus){d.bonus=true;S.points+=2;S.streak+=1;log('領獎','全部完成bonus',2)}save();alert('領取成功 +1點！媽媽留言：妳做到了，好棒💜')}
-let timer=null;function showerTimer(){let s=900;clearInterval(timer);timer=setInterval(()=>{s--;document.getElementById('timer').textContent='洗澡計時 '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(timer);complete('shower')}},1000)}
-function signin(){document.getElementById('signinModal').style.display='grid'}
-function claimSignin(){const d=day();if(!d.signin){d.signin=true;S.points+=2;log('簽到','每日簽到',2)}document.getElementById('signinModal').style.display='none';save()}
-const shopItems=[{name:'開手機30分鐘',cost:8},{name:'週末飲料一杯',cost:15},{name:'免一次家事',cost:20},{name:'指定宵夜',cost:25}];
-function buy(i){const it=shopItems[i];if(S.points<it.cost){alert('點數不夠喔');return}S.points-=it.cost;S.bag.push(it.name);log('商店','兌換：'+it.name,-it.cost);save()}
+function claim(id){const t=tasks.find(x=>x.id===id),d=day();if(t.photo&&!d.photos[id]){alert('請先上傳照片，拍照存證，點數才能入帳喔');return}if(!d.done[id]||d.claimed[id])return;d.claimed[id]=true;S.points+=1;S.xp+=20;log('領獎','領取任務獎勵：'+t.name,1);
+if(tasks.every(x=>d.claimed[x.id])&&!d.bonus){d.bonus=true;S.points+=2;S.streak+=1;S.totalFull+=1;log('領獎','全部完成bonus',2)}save();alert('領取成功 +1點！媽媽留言：妳做到了，好棒💜')}
+let timer=null;function showerTimer(){let s=900;clearInterval(timer);timer=setInterval(()=>{s--;const el=document.getElementById('timer');if(el)el.textContent='洗澡計時 '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(timer);complete('shower')}},1000)}
+function signin(){const names=['日','一','二','三','四','五','六'];document.getElementById('week').innerHTML=names.map((n,i)=>'<div class="'+(i===today.getDay()?'today':'')+'">週'+n+'<br>⭐+2</div>').join('');document.getElementById('signinModal').style.display='grid'}
+function claimSignin(){const d=day();if(!d.signin){d.signin=true;S.signStreak+=1;S.points+=2;S.xp+=10;log('簽到','每日簽到獎勵',2)}document.getElementById('signinModal').style.display='none';save()}
+function sendMsg(){const m=document.getElementById('msgToMom').value.trim();if(!m)return;log('留言','留言給媽媽：'+m,0);syncLog('留言',m,0,m);document.getElementById('msgToMom').value='';save();alert('留言送出囉💜')}
+const shopItems=[{icon:'📱',name:'開手機30分鐘',cost:8},{icon:'🧋',name:'週末飲料一杯',cost:15},{icon:'🧹',name:'免一次家事',cost:20},{icon:'🍜',name:'指定宵夜',cost:25}];
+function buy(i){const it=shopItems[i];if(S.points<it.cost){alert('點數不夠喔');return}S.points-=it.cost;S.bag.push(it.name);log('商店兌換','兌換：'+it.name,-it.cost);save()}
 function draw(){if(S.points<10){alert('需要10點');return}S.points-=10;let p;const streak=S.streak||0;
 if(streak>=90&&!S.grandWon){p='最大獎：1000元零用錢';S.grandWon=true}
 else if(streak>=7){const prizes=['10元零用錢','儲值悠遊卡50元','飲料券','免家事券','賴床30分鐘','安慰獎：水果軟糖一顆','銘謝惠顧，再接再厲'];p=prizes[Math.floor(Math.random()*prizes.length)]}
 else{const prizes=['銘謝惠顧，再接再厲','安慰獎：水果軟糖一顆'];p=prizes[Math.floor(Math.random()*prizes.length)]}
 S.bag.push(p);log('抽獎','抽獎獲得：'+p+'（連續完成'+streak+'天）',-10);document.getElementById('drawResult').textContent='抽到：'+p+(streak<7?'（連續完成一週才有機會中小獎，連續3個月抽中最大獎1000元零用錢）':'');save()}
-function render(){const d=day();document.getElementById('points').textContent=S.points;document.getElementById('streak').textContent=S.streak;
-document.getElementById('date').textContent=today.toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'long'});
-const lv=Math.floor(S.xp/120)+1;document.getElementById('xptext').textContent='Lv.'+lv+' '+(S.xp%120)+'/120 XP';document.getElementById('xpbar').style.width=((S.xp%120)/120*100)+'%';
-document.getElementById('tasks').innerHTML=tasks.map((t,i)=>{const canClaim=d.done[t.id]&&(!t.photo||d.photos[t.id]);
-return `<div class="card task"><div class="circle" onclick="complete('${t.id}')">${d.done[t.id]?'✅':t.icon}</div><div style="flex:1"><b>${i+1}. ${t.name}</b><div>${t.desc}</div><div class="hint">${t.hint}・⭐+1點</div>
-${t.photo?`<label class="photo" style="display:inline-block;padding:10px 14px;border-radius:14px;font-weight:900">📷 ${d.photos[t.id]?'已上傳照片':'證明照片'}<input type="file" accept="image/*" hidden onchange="upload('${t.id}',this)"></label>`:''}
-${t.id==='shower'?`<button class="photo" onclick="showerTimer()">⏱ 15分鐘計時挑戰</button> <span id="timer"></span>`:''}</div>
-<button class="${d.claimed[t.id]?'done':'claim'}" ${!canClaim||d.claimed[t.id]?'disabled':''} onclick="claim('${t.id}')">${d.claimed[t.id]?'已領取':(t.photo&&!d.photos[t.id]?'請先上傳照片':'領取 +1點')}${canClaim&&!d.claimed[t.id]?'<span class="dot">1</span>':''}</button></div>`}).join('');
-const left=tasks.filter(t=>!d.claimed[t.id]).length;document.getElementById('dotTasks').textContent=left;document.getElementById('dotTasks').style.display=left?'grid':'none';
-document.getElementById('shop').innerHTML=shopItems.map((it,i)=>`<div class="card"><b>${it.name}</b><p>⭐ ${it.cost} 點</p><button class="claim" onclick="buy(${i})">兌換</button></div>`).join('');
+let logFilter='全部';
+const filterNames=['全部','完成','領獎','簽到','抽獎','商店兌換','留言'];
+const filterLabels={'全部':'全部','完成':'完成紀錄','領獎':'領獎紀錄','簽到':'簽到','抽獎':'抽獎紀錄','商店兌換':'商店兌換','留言':'留言'};
+function setFilter(f){logFilter=f;renderLogs()}
+function renderLogs(){document.getElementById('filters').innerHTML=filterNames.map(f=>'<button class="'+(f===logFilter?'on':'')+'" onclick="setFilter(\''+f+'\')">'+filterLabels[f]+'</button>').join('');
+const dsel=document.getElementById('logDate').value;
+const list=S.logs.filter(l=>(logFilter==='全部'||l.type===logFilter)&&(!dsel||l.date===dsel));
+document.getElementById('logs').innerHTML=list.length?list.map(l=>'<div class="log"><span class="tag">'+l.type+'</span><div class="logMain"><b>'+l.text+'</b><small>'+l.time+'</small></div>'+(l.pts?'<span class="pts">⭐ '+(l.pts>0?'+':'')+l.pts+'</span>':'')+'</div>').join(''):'<p class="hint">還沒有紀錄</p>'}
+function render(){const d=day();
+document.documentElement.style.setProperty('--acc',S.theme);
+document.querySelectorAll('.theme').forEach(b=>b.classList.toggle('on',b.dataset.c===S.theme));
+document.getElementById('points').textContent=S.points;
+document.getElementById('streakTop').textContent=S.streak;
+document.getElementById('date').textContent=(today.getMonth()+1)+'月'+today.getDate()+'日 星期'+'日一二三四五六'[today.getDay()];
+const lv=Math.floor(S.xp/120)+1;document.getElementById('lvBadge').textContent='Lv.'+lv;
+document.getElementById('xptext').textContent=(S.xp%120)+'/120';document.getElementById('xpbar').style.width=((S.xp%120)/120*100)+'%';
+document.getElementById('stStreak').textContent=S.streak+' 天';
+document.getElementById('stTotal').textContent=S.totalFull+' 天';
+document.getElementById('stDone').textContent=tasks.filter(t=>d.done[t.id]).length+' 關';
+document.getElementById('stSign').textContent=S.signStreak+' 天';
+document.getElementById('tasks').innerHTML=tasks.map((t,i)=>{const canClaim=d.done[t.id]&&(!t.photo||d.photos[t.id])&&!d.claimed[t.id];
+return '<div class="card task '+(canClaim?'ready':'')+'"><div class="circle '+(d.done[t.id]?'done':'')+'" onclick="complete(\''+t.id+'\')"><span class="num">'+(i+1)+'</span>'+(d.done[t.id]?'✓':t.icon)+'</div>'
++'<div style="flex:1;min-width:0"><div class="tname">'+t.name+'</div><div class="tdesc">'+t.desc+'</div>'
++'<span class="chip">⭐ +1 點</span>'
++(t.photo?'<label class="photo">📷 '+(d.photos[t.id]?'已上傳照片':'證明照片')+'<input type="file" accept="image/*" hidden onchange="upload(\''+t.id+'\',this)"></label><div class="hint" style="margin-top:8px">'+t.hint+'，拍照存證，點數才能入帳喔</div>'
+:'<span class="shield">🛡️ 不用拍照，點圈圈就好</span><div style="margin-top:10px"><button class="photo" onclick="showerTimer()">⏱ 15分鐘計時挑戰</button> <span id="timer"></span></div>')
++'</div>'
++(d.claimed[t.id]?'<button class="doneBtn" disabled>已領取</button>'
+:'<button class="claim" '+(canClaim?'':'disabled')+' onclick="claim(\''+t.id+'\')">'+(t.photo&&!d.photos[t.id]?'請先<br>上傳照片':'領取<br>+1 點')+(canClaim?'<span class="dot">1</span>':'')+'</button>')
++'</div>'}).join('');
+const left=tasks.filter(t=>!d.claimed[t.id]).length;
+const dt=document.getElementById('dotTasks');dt.textContent=left;dt.style.display=left?'grid':'none';
+const afford=shopItems.filter(it=>S.points>=it.cost).length;
+const ds=document.getElementById('dotShop');ds.textContent=afford;ds.style.display=afford?'grid':'none';
+const dd=document.getElementById('dotDraw');dd.textContent=S.points>=10?1:'';dd.style.display=S.points>=10?'grid':'none';
+document.getElementById('shop').innerHTML=shopItems.map((it,i)=>'<div class="card shopItem"><div class="sic">'+it.icon+'</div><b>'+it.name+'</b><p>⭐ '+it.cost+' 點</p><button class="claim" '+(S.points>=it.cost?'':'disabled')+' onclick="buy('+i+')">兌換</button></div>').join('');
 document.getElementById('bag').innerHTML=S.bag.length?S.bag.map(x=>'🎒 '+x).join('<br>'):'還沒有兌換獎勵';
-document.getElementById('logs').innerHTML=S.logs.length?S.logs.map(l=>`<div class="log"><b>[${l.type}]</b> ${l.text} <b>${l.pts>0?'+':''}${l.pts}點</b><br><small>${l.time}</small></div>`).join(''):'還沒有紀錄';}
+renderLogs()}
 render();
 </script></body></html>
